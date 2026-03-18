@@ -1,0 +1,101 @@
+# api for user registration 
+# enter mobile number with country code
+###
+POST http://127.0.0.1:8000/api/users/
+Content-Type: application/json
+
+{
+    "username":"ashik2",
+    "first_name":"ashik",
+    "last_name":"vincent v",
+    "email":"ashikvincentv2@gmail.com",
+    "password":"ashik@123",
+    "mobile_no":"+918987665617" 
+}
+
+
+# api call for login using jwt token
+###
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "username":"ashik2",
+    "password":"ashik@123"
+}
+
+
+# api call for refresh the jwt token
+###
+POST http://127.0.0.1:8000/api/auth/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MzkxNDQ4NiwiaWF0IjoxNzczODI4MDg2LCJqdGkiOiI3ZTM0MzEwOWQxY2E0ZDBjYjQ0OWRhZjA0Y2E3MWY3NiIsInVzZXJfaWQiOiIxIn0.X3Ivf_vU8BXoh75VHIRSdTtrpDMUyp1LjuAIi76oyfc"
+}
+
+
+# api call for create driver profile
+###
+POST http://127.0.0.1:8000/api/drivers/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODQxNzA1LCJpYXQiOjE3NzM4MzQ1MDUsImp0aSI6IjE1YjFiZTRkZTk0ODRhYWI4NjE4OGFmNzc3MTU5OTJiIiwidXNlcl9pZCI6IjIifQ.zw8e_lLa5J_LZzk9kSUyEJanYK0vtKl1J9P5tezUG2I
+
+{
+    "vehicle_number":"KL64K8715"
+}
+
+
+# api call for list all drivers
+###
+GET http://127.0.0.1:8000/api/drivers/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODM4NDY5LCJpYXQiOjE3NzM4MzEyNjksImp0aSI6IjBiNDY1N2QyZjE2MDRkNzZhNTllMzk4ZDJhOTRhODczIiwidXNlcl9pZCI6IjEifQ.ahLBtiw2aXCcWUSTOYR0doRd3vyL9OjFsUoeDFyexNY
+
+
+# api call for retrieve driver
+###
+GET http://127.0.0.1:8000/api/drivers/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODM4NDY5LCJpYXQiOjE3NzM4MzEyNjksImp0aSI6IjBiNDY1N2QyZjE2MDRkNzZhNTllMzk4ZDJhOTRhODczIiwidXNlcl9pZCI6IjEifQ.ahLBtiw2aXCcWUSTOYR0doRd3vyL9OjFsUoeDFyexNY
+
+
+# api call for update driver
+###
+PUT http://127.0.0.1:8000/api/drivers/1/
+Content-Type:  application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODM4NDY5LCJpYXQiOjE3NzM4MzEyNjksImp0aSI6IjBiNDY1N2QyZjE2MDRkNzZhNTllMzk4ZDJhOTRhODczIiwidXNlcl9pZCI6IjEifQ.ahLBtiw2aXCcWUSTOYR0doRd3vyL9OjFsUoeDFyexNY
+
+{
+    "vehicle_number":"KL63K8751"
+}
+
+
+# api call for creating ride
+###
+POST http://127.0.0.1:8000/api/rides/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODM3MDIyLCJpYXQiOjE3NzM4Mjk4MjIsImp0aSI6IjVkNzljNGI2ZjNlYzQ2YmI5ZGFlMzk5ODhkMTU2NzAxIiwidXNlcl9pZCI6IjEifQ.gU_kVkHYfUOizhtAnQJiqjDusa7PO2e5ASkF9Gab0Kw
+
+{
+    "pickup_location": "Thrissur",
+    "dropoff_location": "Ernakulam"
+}
+
+
+# api call for list all rides
+###
+GET http://127.0.0.1:8000/api/rides/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODM3MDIyLCJpYXQiOjE3NzM4Mjk4MjIsImp0aSI6IjVkNzljNGI2ZjNlYzQ2YmI5ZGFlMzk5ODhkMTU2NzAxIiwidXNlcl9pZCI6IjEifQ.gU_kVkHYfUOizhtAnQJiqjDusa7PO2e5ASkF9Gab0Kw
+
+
+# api call for update status
+###
+PATCH http://127.0.0.1:8000/api/rides/1/status/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODQxNzA1LCJpYXQiOjE3NzM4MzQ1MDUsImp0aSI6IjE1YjFiZTRkZTk0ODRhYWI4NjE4OGFmNzc3MTU5OTJiIiwidXNlcl9pZCI6IjIifQ.zw8e_lLa5J_LZzk9kSUyEJanYK0vtKl1J9P5tezUG2I
+
+{
+    "status":"accepted"
+}
