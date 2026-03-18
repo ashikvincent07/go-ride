@@ -99,3 +99,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 {
     "status":"accepted"
 }
+
+
+# api call for update location
+###
+PATCH http://127.0.0.1:8000/api/rides/1/livelocation/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzczODQxNzA1LCJpYXQiOjE3NzM4MzQ1MDUsImp0aSI6IjE1YjFiZTRkZTk0ODRhYWI4NjE4OGFmNzc3MTU5OTJiIiwidXNlcl9pZCI6IjIifQ.zw8e_lLa5J_LZzk9kSUyEJanYK0vtKl1J9P5tezUG2I
+
+{
+    "current_lat":1233.34,
+    "current_lng":243565.67
+}

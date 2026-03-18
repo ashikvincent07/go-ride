@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from django.db import transaction
 
 from riders.models import User, Rides, Driver
-from riders.serializers import UserSerializer, RidesSerializer, DriverSerializer
+from riders.serializers import UserSerializer, RidesSerializer, DriverSerializer, RideStatusUpdateSerializer, UpdateLocationSerializer
 
 
 
@@ -76,7 +76,13 @@ class RideStatusUpdateAPIView(APIView):
         except Rides.DoesNotExist:
             return Response({"error": "Ride not found"}, status=404)
 
-        new_status = request.data.get('status')
+        serializer = RideStatusUpdateSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=400)
+
+        new_status = serializer.validated_data['status']
+        
         user = request.user
 
         if not new_status:
@@ -145,9 +151,14 @@ class UpdateLocationAPIView(APIView):
 
             return Response({"error": "Not authorized"}, status=403)
 
-        ride.current_lat = request.data.get('lat')
+        serializer = UpdateLocationSerializer(data=request.data)
 
-        ride.current_lng = request.data.get('lng')
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=400)
+
+        ride.current_lat = serializer.validated_data['lat']
+        
+        ride.current_lng = serializer.validated_data['lng']
 
         ride.save()
 
